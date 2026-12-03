@@ -1,0 +1,150 @@
+classDiagram
+direction TB
+
+class Owner {
+  -Long id
+  -String code
+  -String name
+  -String email
+  -String phone
+  -BigDecimal budgetLimit
+  +updateContact(name, email, phone)
+  +changeBudgetLimit(newLimit)
+}
+class Pet {
+  -Long id
+  -String code
+  -String name
+  -Species species
+  -String breed
+  -LocalDate birthDate
+  -BigDecimal weightKg
+  -String microchipNumber
+  +updateWeight(newWeightKg)
+}
+class StaffMember {
+  -Long id
+  -String name
+  -StaffRole role
+}
+class Appointment {
+  -Long id
+  -LocalDateTime start
+  -int durationMinutes
+  -String type
+  -String room
+  -AppointmentStatus status
+}
+class Visit {
+  -Long id
+  -LocalDate visitDate
+  -BigDecimal estimatedCost
+  -BigDecimal finalCost
+  -VisitStatus status
+  +recordFinalCost(actualCost)
+  +changeStatus(newStatus)
+}
+class TreatmentRecord {
+  <<abstract>>
+  -Long id
+  -String service
+  -BigDecimal cost
+  -RecordStatus status
+  +getRecordType()* String
+  +isMedical()* boolean
+  +complete()
+  +cancel()
+}
+class ConsultationRecord {
+  -String symptoms
+  -String diagnosis
+  -String prescription
+}
+class VaccinationRecord {
+  -String vaccine
+  -String batchNumber
+  -int doseNumber
+}
+class SurgeryRecord {
+  -String procedure
+  -String anaesthesia
+  -String recoveryNotes
+}
+class GroomingRecord {
+  -String serviceType
+  -String coatCondition
+  -String productsUsed
+}
+class VaccinationSchedule {
+  -String vaccineType
+  -int daysBetweenDoses
+  -int dosesGiven
+  -LocalDate nextDueDate
+}
+class Invoice {
+  -Long id
+  -LocalDate issuedOn
+  -BigDecimal total
+}
+class InvoiceLine {
+  -String description
+  -BigDecimal amount
+}
+class Payment {
+  -BigDecimal amount
+  -LocalDate paidOn
+  -String method
+}
+class PayoutRule {
+  <<interface>>
+  +calculate(TreatmentRecord) BigDecimal
+}
+class PercentageRule {
+  -BigDecimal percentage
+}
+class FixedFeePerServiceRule {
+  -BigDecimal fee
+}
+class NotificationSender {
+  <<interface>>
+  +send(recipient, message)
+}
+class ConsoleSender
+class FileSender
+class RecordLock {
+  -LocalDateTime lockedAt
+  -LocalDateTime expiresAt
+}
+class AuditEntry {
+  -String field
+  -String oldValue
+  -String newValue
+  -LocalDateTime changedAt
+}
+
+Owner "1" --> "*" Pet : owns
+Owner "1" --> "*" Invoice : is billed
+Pet "1" --> "*" Visit : has
+Pet "1" --> "*" VaccinationSchedule : follows
+Pet "1" --> "*" Appointment : books
+Appointment "*" --> "1" StaffMember : with
+Appointment "1" -- "0..1" Visit : leads to
+Visit "1" *-- "1..*" TreatmentRecord : contains
+TreatmentRecord "*" --> "1" StaffMember
+TreatmentRecord <|-- ConsultationRecord
+TreatmentRecord <|-- VaccinationRecord
+TreatmentRecord <|-- SurgeryRecord
+TreatmentRecord <|-- GroomingRecord
+Invoice "1" *-- "*" InvoiceLine : lines
+Invoice "1" *-- "*" Payment : payments
+Invoice "*" --> "1" Visit : bills
+InvoiceLine "*" --> "1" TreatmentRecord : for
+PayoutRule <|.. PercentageRule
+PayoutRule <|.. FixedFeePerServiceRule
+PayoutRule ..> TreatmentRecord : pays for
+NotificationSender <|.. ConsoleSender
+NotificationSender <|.. FileSender
+RecordLock "*" --> "1" Pet : locks
+RecordLock "*" --> "1" StaffMember : heldBy
+AuditEntry "*" --> "1" Pet : about
+AuditEntry "*" --> "1" StaffMember : changedBy
