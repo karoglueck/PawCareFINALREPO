@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PawCare – Clinic portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <a class="logo" href="/admin.html"><span class="logo-mark"></span>
+            <span>PawCare<small>Clinic portal</small></span></a>
+        <nav>
+            <button data-section="overview" class="active"><span class="dot"></span>Overview</button>
+            <div class="nav-title">Daily work</div>
+            <button data-section="appointments"><span class="dot"></span>Appointments</button>
+            <button data-section="visits"><span class="dot"></span>Visits &amp; treatments</button>
+            <button data-section="pets"><span class="dot"></span>Owners &amp; pets</button>
+            <button data-section="vaccinations"><span class="dot"></span>Vaccinations</button>
+            <div class="nav-title">Finance</div>
+            <button data-section="billing"><span class="dot"></span>Invoices &amp; payments</button>
+            <button data-section="payouts"><span class="dot"></span>Staff payouts</button>
+            <div class="nav-title">Records</div>
+            <button data-section="audit"><span class="dot"></span>Audit log</button>
+        </nav>
+        <div class="side-footer">Database viewer: <a href="/h2-console" target="_blank">/h2-console</a></div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <div class="page-title" id="page-title">Overview</div>
+            <div class="user-chip">
+                <div class="avatar" id="user-avatar"></div>
+                <div class="who"><b id="user-name"></b><span class="muted small" id="user-role"></span></div>
+                <button class="btn btn-outline btn-sm" onclick="logout()">Log out</button>
+            </div>
+        </header>
+
+        <main class="content">
+
+            <!-- OVERVIEW -->
+            <section data-section="overview">
+                <div class="welcome">
+                    <h1>Clinic overview</h1>
+                    <p id="today-text"></p>
+                </div>
+                <div class="stats" id="admin-stats"></div>
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-head"><h2>Today and upcoming</h2></div>
+                        <div class="table-wrap" id="overview-appointments"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><h2>Team</h2></div>
+                        <div class="table-wrap" id="staff-table"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- APPOINTMENTS -->
+            <section data-section="appointments" class="hidden">
+                <div class="section-head">
+                    <div><h1>Appointments</h1><p class="muted">When the pet arrives, press "Start visit" to open its visit.</p></div>
+                </div>
+                <div class="card">
+                    <div class="table-wrap" id="appointment-table"></div>
+                </div>
+                <div class="card">
+                    <h2>Book for a client (phone booking)</h2>
+                    <form id="appointment-form">
+                        <div class="form-grid">
+                            <div class="field"><label>Pet</label><select name="petId" class="pet-select" required></select></div>
+                            <div class="field"><label>Type</label>
+                                <select name="type" required>
+                                    <option>Consultation</option><option>Vaccination</option>
+                                    <option>Surgery</option><option>Grooming</option>
+                                </select></div>
+                            <div class="field"><label>Vet / groomer</label><select name="staffMemberId" id="appt-staff" required></select></div>
+                            <div class="field"><label>Date and time</label><input name="start" type="datetime-local" required></div>
+                            <div class="field"><label>Duration (minutes)</label><input name="durationMinutes" type="number" min="10" value="30"></div>
+                            <div class="field"><label>Room</label>
+                                <select name="room">
+                                    <option>Consultation Room 1</option><option>Consultation Room 2</option>
+                                    <option>Operating Room</option><option>Grooming Room</option>
+                                </select></div>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Book appointment</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- VISITS -->
+            <section data-section="visits" class="hidden">
+                <div class="section-head">
+                    <div><h1>Visits &amp; treatments</h1>
+                        <p class="muted">Add treatment records, complete them, finish the visit, then create the invoice.</p></div>
+                </div>
+                <div id="groomer-note"></div>
+                <div id="visit-list"></div>
+            </section>
+
+            <!-- OWNERS & PETS -->
+            <section data-section="pets" class="hidden">
+                <div class="section-head">
+                    <div><h1>Owners &amp; pets</h1>
+                        <p class="muted">Lock a pet record while you edit it, so nobody else changes it at the same time.</p></div>
+                </div>
+                <div class="card">
+                    <h2>Pets</h2>
+                    <div class="table-wrap" id="pet-table"></div>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h2>Owners</h2>
+                        <div class="table-wrap" id="owner-table"></div>
+                    </div>
+                    <div class="card">
+                        <h2>Register a pet for an owner</h2>
+                        <form id="pet-form">
+                            <div class="field"><label>Owner</label><select name="ownerId" id="pet-owner" required></select></div>
+                            <div class="form-grid">
+                                <div class="field"><label>Name</label><input name="name" required></div>
+                                <div class="field"><label>Species</label>
+                                    <select name="species">
+                                        <option value="DOG">Dog</option><option value="CAT">Cat</option>
+                                        <option value="RABBIT">Rabbit</option><option value="BIRD">Bird</option>
+                                        <option value="OTHER">Other</option>
+                                    </select></div>
+                                <div class="field"><label>Breed</label><input name="breed"></div>
+                                <div class="field"><label>Birth date</label><input name="birthDate" type="date" required></div>
+                                <div class="field"><label>Weight (kg)</label><input name="weightKg" type="number" step="0.01" min="0" required></div>
+                                <div class="field"><label>Microchip</label><input name="microchipNumber"></div>
+                            </div>
+                            <button class="btn btn-primary" type="submit">Register pet</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VACCINATIONS -->
+            <section data-section="vaccinations" class="hidden">
+                <div class="section-head">
+                    <div><h1>Vaccinations</h1><p class="muted">Reminders go to every owner whose pet is due within 7 days.</p></div>
+                    <button class="btn btn-blue" onclick="sendReminders()">Send reminders now</button>
+                </div>
+                <div class="card"><div class="table-wrap" id="vaccination-table"></div></div>
+                <div class="card">
+                    <h2>New vaccination schedule</h2>
+                    <form id="schedule-form">
+                        <div class="form-grid">
+                            <div class="field"><label>Pet</label><select name="petId" class="pet-select" required></select></div>
+                            <div class="field"><label>Vaccine</label><input name="vaccineType" placeholder="e.g. Rabies" required></div>
+                            <div class="field"><label>Days between doses</label><input name="daysBetweenDoses" type="number" min="1" value="365" required></div>
+                            <div class="field"><label>First dose due</label><input name="firstDueDate" type="date" required></div>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Create schedule</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- BILLING -->
+            <section data-section="billing" class="hidden">
+                <div class="section-head">
+                    <div><h1>Invoices &amp; payments</h1><p class="muted">Record cash or card payments made at the desk.</p></div>
+                </div>
+                <div class="card"><div class="table-wrap" id="invoice-table"></div></div>
+            </section>
+
+            <!-- PAYOUTS -->
+            <section data-section="payouts" class="hidden">
+                <div class="section-head">
+                    <div><h1>Staff payouts</h1>
+                        <p class="muted">Vets earn a percentage of each service, groomers a fixed fee. Only completed records of approved visits count.</p></div>
+                </div>
+                <div class="card"><div class="table-wrap" id="payout-table"></div></div>
+            </section>
+
+            <!-- AUDIT -->
+            <section data-section="audit" class="hidden">
+                <div class="section-head">
+                    <div><h1>Audit log</h1><p class="muted">Every change to a pet's record: what, from, to, who and when.</p></div>
+                </div>
+                <div class="card"><div class="table-wrap" id="audit-table"></div></div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- Dialog: add a treatment record to a visit -->
+<dialog id="record-dialog">
+    <form id="record-form" method="dialog">
+        <h2>Add treatment record</h2>
+        <p class="muted small" id="record-dialog-visit"></p>
+        <div class="form-grid">
+            <div class="field"><label>Record type</label>
+                <select name="type" id="record-type">
+                    <option value="CONSULTATION">Consultation</option>
+                    <option value="VACCINATION">Vaccination</option>
+                    <option value="SURGERY">Surgery</option>
+                    <option value="GROOMING">Grooming</option>
+                </select></div>
+            <div class="field"><label>Performed by</label><select name="staffMemberId" id="record-staff"></select></div>
+            <div class="field"><label>Service name</label><input name="service" required></div>
+            <div class="field"><label>Cost (€)</label><input name="cost" type="number" step="0.01" min="0" required></div>
+        </div>
+        <div data-type="CONSULTATION" class="type-fields">
+            <div class="field"><label>Symptoms</label><input name="symptoms"></div>
+            <div class="form-grid">
+                <div class="field"><label>Diagnosis</label><input name="diagnosis"></div>
+                <div class="field"><label>Prescription</label><input name="prescription"></div>
+            </div>
+        </div>
+        <div data-type="VACCINATION" class="type-fields form-grid hidden">
+            <div class="field"><label>Vaccine</label><input name="vaccine"></div>
+            <div class="field"><label>Batch number</label><input name="batchNumber"></div>
+            <div class="field"><label>Dose number</label><input name="doseNumber" type="number" min="1" value="1"></div>
+        </div>
+        <div data-type="SURGERY" class="type-fields hidden">
+            <div class="form-grid">
+                <div class="field"><label>Procedure</label><input name="procedure"></div>
+                <div class="field"><label>Anaesthesia</label><input name="anaesthesia"></div>
+            </div>
+            <div class="field"><label>Recovery notes</label><input name="recoveryNotes"></div>
+        </div>
+        <div data-type="GROOMING" class="type-fields hidden">
+            <div class="form-grid">
+                <div class="field"><label>Service type</label><input name="serviceType"></div>
+                <div class="field"><label>Coat condition</label><input name="coatCondition"></div>
+            </div>
+            <div class="field"><label>Products used</label><input name="productsUsed"></div>
+        </div>
+        <div class="dialog-actions">
+            <button class="btn btn-outline" value="cancel" formnovalidate>Cancel</button>
+            <button class="btn btn-primary" value="ok">Add record</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
