@@ -1,3 +1,4 @@
+
 # PawCare – Veterinary Clinic Management System
 
 Programming 2 final project (IE University, Fall 2026).
@@ -93,46 +94,7 @@ You can also click **Create account** on the start page to register a new client
 
 ---
 
-## 3. Demo script for the video (what the professor asked for)
-
-### Use case 1 – the client (someone from outside)
-1. Open http://localhost:8080 → **Create account** → fill in the form → you land in the owner portal.
-2. **Error handling:** log out, try **Create account** again with the **same username** → red message *"The username '…' is already registered. Please log in instead."* (no second account is created).
-3. **Error handling:** log in with a **wrong password** → *"Wrong username or password"*.
-4. Log in as `laura` / `laura123`.
-5. **My pets** → register a new pet. Try the microchip `985112000111222` → *"A pet with microchip number … is already registered"*.
-6. **Appointments** → book a consultation. Book the **same vet at the same time** again → *"… already has an appointment …"*. Try a date in the past → rejected.
-7. **Visits & records** → Mia's visit cost 230 € but the estimate was 150 € (more than +10 %) → press **Approve**.
-8. **Invoices** → pay part of Bruno's invoice. Try to pay **more than the open balance** → rejected.
-
-### Use case 2 – the clinic (administrator)
-1. Log in as `admin` / `admin123` → **Overview** shows the numbers of the clinic.
-2. **Appointments** → **Start visit** for Bruno (enter an estimated cost).
-3. **Visits & treatments** → **+ Add treatment record** (choose consultation / vaccination / surgery / grooming) → **Complete** → **Finish visit** → **Create invoice**.
-   - Try **Create invoice** on a visit that waits for the owner's approval → rejected.
-4. **Invoices & payments** → record a cash payment at the desk.
-5. **Owners & pets** → **Lock** Bruno's record, change his **weight**. Log in as `drbrown` in a second (private) browser window → changing Bruno's weight is refused because the record is locked.
-6. **Audit log** → shows the weight change: old value, new value, who and when (**"all changes are recorded in the data"**). Also open the H2 console and run `SELECT * FROM AUDIT_ENTRIES;`.
-7. **Vaccinations** → **Send reminders now** → see the messages in the terminal and in `notifications.txt`.
-8. **Staff payouts** → vets earn 30 % of each service, groomers 15 € per service.
-9. Log in as `sam` (groomer) → **Visits & treatments** hides the medical records.
-
-### Show the tests (3+ examples of exception handling)
-Run them in IntelliJ (right-click the `src/test/java` folder → *Run 'All Tests'*) or with `./mvnw test`. Good examples to show:
-
-| Test | What it proves |
-|---|---|
-| `AuthServiceTest.registeringTheSameUsernameTwice_isRejected` | a registered user cannot register again (`DuplicateEntryException`) |
-| `AuthServiceTest.login_withAWrongPassword_isRejected` | wrong password is refused (`LoginFailedException`) |
-| `AuthControllerTest.registeringTwice_returns409WithAClearMessage` | the website gets status 409 and a readable message, not a crash |
-| `AppointmentServiceTest.bookingTheSameVetTwiceAtTheSameTime_isRejected` | no double booking (`BookingConflictException`) |
-| `VisitAndBillingFlowTest.costMoreThanTenPercentAboveEstimate_needsTheOwnersApproval` | the +10 % approval rule |
-| `InvoiceTest.payingMoreThanTheBalance_isRejected` | overpayment is refused |
-| `PetServiceTest.aLockedRecord_cannotBeChangedByAnotherStaffMember` | record lock (`RecordLockedException`) |
-
----
-
-## 4. Where the object-oriented principles are
+## 3. Where the object-oriented principles are
 
 | Principle | Where to show it |
 |---|---|
@@ -145,7 +107,7 @@ Run them in IntelliJ (right-click the `src/test/java` folder → *Run 'All Tests
 
 ---
 
-## 5. Architecture
+## 4. Architecture
 
 ```
 browser (HTML + CSS + JavaScript in src/main/resources/static)
@@ -195,7 +157,7 @@ To add a new business error: extend `PawCareException` and pass the HTTP status;
 
 ---
 
-## 6. Who built what
+## 5. Who built what
 
 | Area | Owner | Main classes |
 |---|---|---|
@@ -203,6 +165,3 @@ To add a new business error: extend `PawCareException` and pass the HTTP status;
 | Daily operations | Coralie | Appointment, VaccinationSchedule, RecordLock, AuditEntry, NotificationSender + 2 senders; PetService, AppointmentService, VisitService, VaccinationService, LockService, AuditService |
 | Finance | Nathalie | Invoice, InvoiceLine, Payment, PayoutRule + 2 rules; BillingService, PayoutService |
 | Login, website, integration | Keira | UserAccount, AuthService, controllers, SessionHelper, DemoDataLoader, the whole website (`static/`), README |
-
-## 7. AI usage
-See `AI_USAGE_LOG.md`. Every AI-assisted piece is logged there.
