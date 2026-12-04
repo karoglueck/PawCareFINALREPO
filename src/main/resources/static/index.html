@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PawCare Veterinary Clinic – Log in</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="auth-page">
+
+    <!-- Left: clinic presentation -->
+    <aside class="auth-hero">
+        <div>
+            <a class="logo" href="/index.html"><span class="logo-mark"></span>
+                <span>PawCare<small>Veterinary Clinic</small></span></a>
+            <h1>Care for your pet, organised in one place.</h1>
+            <p>Book appointments, follow treatments and pay invoices online. Our team sees the same up-to-date
+                record you do.</p>
+            <ul class="feature-list">
+                <li><span class="tick">✓</span><span><b>Online booking</b><br>Choose your vet or groomer and a free time slot.</span></li>
+                <li><span class="tick">✓</span><span><b>Digital health record</b><br>Consultations, vaccinations and surgeries in one history.</span></li>
+                <li><span class="tick">✓</span><span><b>Transparent costs</b><br>You approve any bill more than 10% above the estimate.</span></li>
+            </ul>
+        </div>
+        <footer>PawCare · Programming 2 project · IE University</footer>
+    </aside>
+
+    <!-- Right: login and register -->
+    <main class="auth-panel">
+        <div class="auth-card">
+            <h2>Welcome</h2>
+            <p class="muted">Log in to your account or create a new one.</p>
+
+            <div class="tabs">
+                <button type="button" id="tab-login" class="active">Log in</button>
+                <button type="button" id="tab-register">Create account</button>
+            </div>
+
+            <form id="login-form">
+                <div class="field">
+                    <label for="login-username">Username</label>
+                    <input id="login-username" name="username" autocomplete="username" required>
+                </div>
+                <div class="field">
+                    <label for="login-password">Password</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit">Log in</button>
+            </form>
+
+            <form id="register-form" class="hidden">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="reg-name">Full name</label>
+                        <input id="reg-name" name="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="reg-username">Username</label>
+                        <input id="reg-username" name="username" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="reg-email">Email</label>
+                    <input id="reg-email" name="email" type="email" required>
+                </div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="reg-phone">Phone (optional)</label>
+                        <input id="reg-phone" name="phone">
+                    </div>
+                    <div class="field">
+                        <label for="reg-budget">Budget limit per visit (€)</label>
+                        <input id="reg-budget" name="budgetLimit" type="number" min="0" step="0.01" value="500">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="reg-password">Password (at least 6 characters)</label>
+                    <input id="reg-password" name="password" type="password" autocomplete="new-password" required>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit">Create account</button>
+            </form>
+
+            <div class="demo-box">
+                <b>Demo accounts</b><br>
+                Clinic staff: <code>admin</code> / <code>admin123</code> · vet <code>drbrown</code> / <code>vet12345</code>
+                · groomer <code>sam</code> / <code>groom123</code><br>
+                Pet owner: <code>laura</code> / <code>laura123</code>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

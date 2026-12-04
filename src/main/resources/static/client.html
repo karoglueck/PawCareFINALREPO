@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PawCare – My pets</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <a class="logo" href="/client.html"><span class="logo-mark"></span>
+            <span>PawCare<small>Owner portal</small></span></a>
+        <nav>
+            <button data-section="overview" class="active"><span class="dot"></span>Overview</button>
+            <button data-section="pets"><span class="dot"></span>My pets</button>
+            <button data-section="appointments"><span class="dot"></span>Appointments</button>
+            <button data-section="visits"><span class="dot"></span>Visits &amp; records</button>
+            <button data-section="invoices"><span class="dot"></span>Invoices</button>
+            <button data-section="vaccinations"><span class="dot"></span>Vaccinations</button>
+            <button data-section="profile"><span class="dot"></span>My profile</button>
+        </nav>
+        <div class="side-footer">Questions? Call the clinic:<br><b>+43 1 234 56 78</b></div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <div class="page-title" id="page-title">Overview</div>
+            <div class="user-chip">
+                <div class="avatar" id="user-avatar"></div>
+                <div class="who"><b id="user-name"></b><span class="muted small" id="user-role"></span></div>
+                <button class="btn btn-outline btn-sm" onclick="logout()">Log out</button>
+            </div>
+        </header>
+
+        <main class="content">
+
+            <!-- OVERVIEW -->
+            <section data-section="overview">
+                <div class="welcome">
+                    <h1 id="welcome-title">Welcome</h1>
+                    <p>Here is everything about your pets at PawCare.</p>
+                </div>
+                <div id="approval-alert"></div>
+                <div class="stats" id="client-stats"></div>
+                <div class="card">
+                    <div class="card-head"><h2>Next appointments</h2>
+                        <button class="btn btn-primary btn-sm" onclick="showSection('appointments', onShow)">Book appointment</button>
+                    </div>
+                    <div class="table-wrap" id="overview-appointments"></div>
+                </div>
+            </section>
+
+            <!-- PETS -->
+            <section data-section="pets" class="hidden">
+                <div class="section-head">
+                    <div><h1>My pets</h1><p class="muted">Every pet registered at the clinic under your name.</p></div>
+                </div>
+                <div class="grid-3" id="pet-cards"></div>
+                <div class="card">
+                    <h2>Register a new pet</h2>
+                    <form id="pet-form">
+                        <div class="form-grid">
+                            <div class="field"><label>Name</label><input name="name" required></div>
+                            <div class="field"><label>Species</label>
+                                <select name="species" required>
+                                    <option value="DOG">Dog</option><option value="CAT">Cat</option>
+                                    <option value="RABBIT">Rabbit</option><option value="BIRD">Bird</option>
+                                    <option value="OTHER">Other</option>
+                                </select></div>
+                            <div class="field"><label>Breed (optional)</label><input name="breed"></div>
+                            <div class="field"><label>Birth date</label><input name="birthDate" type="date" required></div>
+                            <div class="field"><label>Weight (kg)</label><input name="weightKg" type="number" step="0.01" min="0" required></div>
+                            <div class="field"><label>Microchip number (optional)</label><input name="microchipNumber"></div>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Register pet</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- APPOINTMENTS -->
+            <section data-section="appointments" class="hidden">
+                <div class="section-head">
+                    <div><h1>Appointments</h1><p class="muted">Book a time with one of our vets or groomers.</p></div>
+                </div>
+                <div class="card">
+                    <h2>Book an appointment</h2>
+                    <form id="appointment-form">
+                        <div class="form-grid">
+                            <div class="field"><label>Pet</label><select name="petId" id="appt-pet" required></select></div>
+                            <div class="field"><label>Type</label>
+                                <select name="type" id="appt-type" required>
+                                    <option>Consultation</option><option>Vaccination</option>
+                                    <option>Surgery</option><option>Grooming</option>
+                                </select></div>
+                            <div class="field"><label>Vet / groomer</label><select name="staffMemberId" id="appt-staff" required></select></div>
+                            <div class="field"><label>Date and time</label><input name="start" type="datetime-local" required></div>
+                            <div class="field"><label>Duration</label>
+                                <select name="durationMinutes">
+                                    <option value="30">30 minutes</option><option value="45">45 minutes</option>
+                                    <option value="60">60 minutes</option><option value="90">90 minutes</option>
+                                </select></div>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Book appointment</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h2>My appointments</h2>
+                    <div class="table-wrap" id="appointment-table"></div>
+                </div>
+            </section>
+
+            <!-- VISITS -->
+            <section data-section="visits" class="hidden">
+                <div class="section-head">
+                    <div><h1>Visits &amp; records</h1><p class="muted">Treatments your pets received, and costs to approve.</p></div>
+                </div>
+                <div id="visit-list"></div>
+            </section>
+
+            <!-- INVOICES -->
+            <section data-section="invoices" class="hidden">
+                <div class="section-head">
+                    <div><h1>Invoices</h1><p class="muted">Pay online by card, or at the clinic desk.</p></div>
+                </div>
+                <div id="invoice-list"></div>
+            </section>
+
+            <!-- VACCINATIONS -->
+            <section data-section="vaccinations" class="hidden">
+                <div class="section-head">
+                    <div><h1>Vaccinations</h1><p class="muted">Upcoming doses. We send you a reminder 7 days before.</p></div>
+                </div>
+                <div class="card"><div class="table-wrap" id="vaccination-table"></div></div>
+            </section>
+
+            <!-- PROFILE -->
+            <section data-section="profile" class="hidden">
+                <div class="section-head">
+                    <div><h1>My profile</h1><p class="muted">Contact details and the most you want to spend per visit without being asked.</p></div>
+                </div>
+                <div class="card" style="max-width: 640px">
+                    <form id="profile-form">
+                        <div class="field"><label>Client number</label><input id="profile-code" disabled></div>
+                        <div class="field"><label>Full name</label><input name="name" required></div>
+                        <div class="field"><label>Email</label><input name="email" type="email" required></div>
+                        <div class="form-grid">
+                            <div class="field"><label>Phone</label><input name="phone"></div>
+                            <div class="field"><label>Budget limit (€)</label><input name="budgetLimit" type="number" step="0.01" min="0"></div>
+                        </div>
+                        <button class="btn btn-primary" type="submit">Save changes</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/client.js"></script>
+</body>
+</html>
